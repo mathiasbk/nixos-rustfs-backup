@@ -88,7 +88,12 @@ in
         datasets.rustfs = {
           type = "zfs_fs";
           mountpoint = "/var/lib/rustfs";
-          options.recordsize = "1M"; # large objects, fewer blocks
+          options = {
+            recordsize = "1M"; # large objects, fewer blocks
+            # Mounted only through fileSystems (fstab). With a regular ZFS mountpoint,
+            # zfs-mount.service mounts it at the same time and the boot fails with "dataset is busy".
+            mountpoint = "legacy";
+          };
         };
       };
     };
