@@ -1,0 +1,19 @@
+# Weekly pull request that bumps flake.lock (NixOS security fixes, newer RustFS/Tailscale).
+# Merging it rolls the update out: servers with backupserver.autoUpgrade pick it up the next night.
+name: update-flake-lock
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 3 * * 1" # Mondays 03:00 UTC
+permissions:
+  contents: write
+  pull-requests: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: DeterminateSystems/nix-installer-action@v16
+      - uses: DeterminateSystems/update-flake-lock@v24
+        with:
+          pr-title: "Update flake.lock"

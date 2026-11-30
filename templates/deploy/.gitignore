@@ -1,0 +1,6 @@
+result
+result-*
+# Server host key used during installation. Keep it in a password manager, not in git.
+/extra-files/
+# Never commit decrypted secrets. secrets/secrets.yaml itself is encrypted and IS committed.
+*.dec.yaml
